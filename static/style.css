@@ -1,0 +1,424 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6f8f5;
+    color: #24372d;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #fff;
+    border-right: 1px solid #e6ece6;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: #218653;
+    margin: 5px 8px 45px;
+}
+
+.side-label {
+    color: #99a69c;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-left: 12px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    padding: 14px 12px;
+    text-align: left;
+    color: #66756b;
+    border-radius: 10px;
+    margin: 3px 0;
+    font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #eaf5ed;
+    color: #218653;
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #218653;
+    padding: 15px 8px;
+}
+
+.sidebar-bottom small {
+    color: #89968d;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 38px;
+}
+
+.topbar {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e7ece7;
+    font-size: 13px;
+    color: #758278;
+}
+
+.online {
+    color: #218653;
+}
+
+.page {
+    display: none;
+    padding: 30px 0;
+    animation: appear .25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    background: linear-gradient(120deg, #e3f1e5, #f1f6e9);
+    border-radius: 20px;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 290px;
+}
+
+.eyebrow {
+    color: #218653;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.12;
+    margin: 15px 0;
+}
+
+.hero p:not(.eyebrow) {
+    color: #69796d;
+    max-width: 440px;
+    line-height: 1.7;
+}
+
+.hero-art {
+    font-size: clamp(85px, 12vw, 145px);
+    padding: 15px;
+}
+
+.primary-btn {
+    background: #218653;
+    border: none;
+    color: white;
+    padding: 13px 21px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: #176b40;
+}
+
+h2 {
+    font-size: 21px;
+    margin: 32px 0 18px;
+}
+
+.feature-grid,
+.food-grid,
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.feature-card,
+.food-card,
+.meal-card,
+.tool-card,
+.chat-panel {
+    background: white;
+    border: 1px solid #e8eee8;
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.feature-card {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #24372d10;
+}
+
+.feature-icon {
+    font-size: 30px;
+}
+
+.feature-card h3 {
+    margin-bottom: 7px;
+}
+
+.feature-card p,
+.food-card p,
+.meal-card p {
+    color: #7a887e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feature-card span,
+.food-card span {
+    color: #218653;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tip-card {
+    margin-top: 23px;
+    background: #edf5eb;
+    border-radius: 13px;
+    padding: 20px;
+    color: #218653;
+}
+
+.tip-card p {
+    color: #64756a;
+    line-height: 1.6;
+}
+
+.section-heading {
+    margin: 20px 0 25px;
+}
+
+.section-heading h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading > p:last-child {
+    color: #829087;
+}
+
+.chat-panel {
+    padding: 0;
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 390px;
+    overflow-y: auto;
+    padding: 22px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 13px 16px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+    line-height: 1.65;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: #edf5eb;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #218653;
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 17px;
+    border-top: 1px solid #edf0ed;
+}
+
+.chat-input-area input,
+.tool-card input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #dfe7df;
+    padding: 13px;
+    border-radius: 9px;
+    font: inherit;
+    outline: none;
+}
+
+.chat-input-area input:focus,
+.tool-card input:focus {
+    border-color: #218653;
+}
+
+.tool-card {
+    max-width: 520px;
+    padding: 28px;
+}
+
+.tool-card label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 18px 0 8px;
+}
+
+.tool-card label:first-child {
+    margin-top: 0;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.result-box {
+    margin-top: 18px;
+    color: #218653;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.meal-card span {
+    color: #218653;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.meal-card h2 {
+    margin: 14px 0 7px;
+}
+
+.food-card {
+    text-align: center;
+}
+
+.food-emoji {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.food-card h3 {
+    margin: 5px;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: #8c998f;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+footer {
+    padding: 30px 0;
+    text-align: center;
+    color: #99a49b;
+    font-size: 12px;
+}
+
+@media (min-width: 1000px) {
+    .feature-grid,
+    .meal-grid,
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid #e6ece6;
+    }
+
+    .brand {
+        margin: 5px 8px 12px;
+    }
+
+    .side-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+
+    .main-content {
+        padding: 0 16px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero-art {
+        font-size: 65px;
+    }
+
+    .feature-grid,
+    .meal-grid,
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-messages {
+        height: 350px;
+    }
+}

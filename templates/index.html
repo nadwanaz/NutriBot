@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriBot | Your Nutrition Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">🥗 NutriBot</div>
+        <p class="side-label">MENU</p>
+
+        <button class="nav-btn active" data-page="home">⌂ &nbsp; Dashboard</button>
+        <button class="nav-btn" data-page="chat">💬 &nbsp; AI Nutrition Chat</button>
+        <button class="nav-btn" data-page="bmi">⚖️ &nbsp; BMI Calculator</button>
+        <button class="nav-btn" data-page="meal">🍽️ &nbsp; Meal Planner</button>
+        <button class="nav-btn" data-page="food">🍎 &nbsp; Food Explorer</button>
+
+        <div class="sidebar-bottom">
+            <span>🌿 Eat well. Live well.</span>
+            <small>Your friendly nutrition companion</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>NutriBot / <span id="breadcrumb">Dashboard</span></span>
+            <span class="online">● AI Assistant</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="home">
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL NUTRITION COMPANION</p>
+                    <h1>Eat better.<br>Feel better. 🌱</h1>
+                    <p>Discover healthier food choices and build better eating habits with NutriBot.</p>
+                    <button class="primary-btn" onclick="showPage('chat')">Chat with NutriBot →</button>
+                </div>
+                <div class="hero-art">🥑</div>
+            </div>
+
+            <h2>Explore NutriBot</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showPage('chat')">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Nutrition Chat</h3>
+                    <p>Ask questions about food and nutrition.</p>
+                    <span>Explore →</span>
+                </div>
+
+                <div class="feature-card" onclick="showPage('bmi')">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>BMI Calculator</h3>
+                    <p>Calculate your body mass index.</p>
+                    <span>Calculate →</span>
+                </div>
+
+                <div class="feature-card" onclick="showPage('meal')">
+                    <div class="feature-icon">🍽️</div>
+                    <h3>Meal Planner</h3>
+                    <p>Discover simple daily meal ideas.</p>
+                    <span>View meals →</span>
+                </div>
+
+                <div class="feature-card" onclick="showPage('food')">
+                    <div class="feature-icon">🍎</div>
+                    <h3>Food Explorer</h3>
+                    <p>Discover nutritious everyday foods.</p>
+                    <span>Explore foods →</span>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <span>🌿 Today's healthy reminder</span>
+                <p>Build balanced meals with a variety of vegetables, fruits, whole grains and protein sources.</p>
+            </div>
+        </section>
+
+        <!-- CHAT -->
+        <section class="page" id="chat">
+            <div class="section-heading">
+                <p class="eyebrow">YOUR AI ASSISTANT</p>
+                <h1>Chat with NutriBot 💬</h1>
+                <p>Ask anything about food, nutrients and healthy eating.</p>
+            </div>
+
+            <div class="chat-panel">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        🥗 Hello! I'm NutriBot. How can I help you eat healthier today?
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input id="chatInput" type="text" placeholder="Ask me about nutrition...">
+                    <button class="primary-btn" id="sendBtn">Send ↑</button>
+                </div>
+            </div>
+            <p class="disclaimer">NutriBot provides general nutrition education, not medical advice.</p>
+        </section>
+
+        <!-- BMI -->
+        <section class="page" id="bmi">
+            <div class="section-heading">
+                <p class="eyebrow">HEALTH TOOL</p>
+                <h1>BMI Calculator ⚖️</h1>
+                <p>Enter your measurements to calculate your BMI.</p>
+            </div>
+
+            <div class="tool-card">
+                <label for="height">Height (centimetres)</label>
+                <input type="number" id="height" placeholder="Example: 165">
+
+                <label for="weight">Weight (kilograms)</label>
+                <input type="number" id="weight" placeholder="Example: 60">
+
+                <button class="primary-btn full-btn" id="bmiBtn">Calculate BMI</button>
+                <div id="bmiResult" class="result-box" aria-live="polite"></div>
+                <p class="disclaimer">Adult BMI categories are screening ranges, not a diagnosis. BMI is interpreted differently for children and teenagers.</p>
+            </div>
+        </section>
+
+        <!-- MEAL PLANNER -->
+        <section class="page" id="meal">
+            <div class="section-heading">
+                <p class="eyebrow">DAILY FOOD IDEAS</p>
+                <h1>Your Daily Meal Planner 🍽️</h1>
+                <p>Simple meal inspiration for a balanced day.</p>
+            </div>
+
+            <div class="meal-grid">
+                <div class="meal-card">
+                    <span>🌅 BREAKFAST</span>
+                    <h2>Oats & Fruit</h2>
+                    <p>Oatmeal with banana, nuts and milk or fortified soy milk.</p>
+                </div>
+
+                <div class="meal-card">
+                    <span>☀️ LUNCH</span>
+                    <h2>Balanced Thali</h2>
+                    <p>Rice or roti, dal, vegetables, curd and salad.</p>
+                </div>
+
+                <div class="meal-card">
+                    <span>🍵 EVENING SNACK</span>
+                    <h2>Healthy Snack</h2>
+                    <p>Seasonal fruit with roasted chana or a handful of nuts.</p>
+                </div>
+
+                <div class="meal-card">
+                    <span>🌙 DINNER</span>
+                    <h2>Vegetable Meal</h2>
+                    <p>Vegetable khichdi with curd or paneer and cooked vegetables.</p>
+                </div>
+            </div>
+            <p class="disclaimer">These are general meal ideas. Adjust portions and ingredients to your preferences, allergies and nutritional needs.</p>
+        </section>
+
+        <!-- FOOD EXPLORER -->
+        <section class="page" id="food">
+            <div class="section-heading">
+                <p class="eyebrow">DISCOVER GOOD FOOD</p>
+                <h1>Healthy Food Explorer 🍎</h1>
+                <p>Explore everyday foods and their nutritional value.</p>
+            </div>
+
+            <div class="food-grid">
+                <div class="food-card">
+                    <div class="food-emoji">🍎</div>
+                    <h3>Apple</h3>
+                    <p>Contains fibre and vitamin C.</p>
+                    <span>Fruit</span>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-emoji">🥚</div>
+                    <h3>Eggs</h3>
+                    <p>Provide protein and vitamin B12.</p>
+                    <span>Protein source</span>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-emoji">🥬</div>
+                    <h3>Spinach</h3>
+                    <p>Provides folate, vitamin K and fibre.</p>
+                    <span>Vegetable</span>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-emoji">🥛</div>
+                    <h3>Milk</h3>
+                    <p>Provides protein and calcium.</p>
+                    <span>Dairy</span>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-emoji">🫘</div>
+                    <h3>Lentils</h3>
+                    <p>Provide plant protein, iron and fibre.</p>
+                    <span>Plant protein</span>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-emoji">🥜</div>
+                    <h3>Almonds</h3>
+                    <p>Contain healthy fats, protein and vitamin E.</p>
+                    <span>Nuts</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>Made with 💚 for healthier everyday choices | NutriBot</footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
